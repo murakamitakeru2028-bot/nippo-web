@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/* ── デザイントークン ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-ink:    #1A1D2E;
+  --color-bg:     #ECEEF5;
+  --color-paper:  #FFFFFF;
+  --color-border: #DFE3F0;
+  --color-muted:  #8891A8;
+  --color-subtle: #F2F4FB;
+  --color-pos:    #16A34A;
+  --color-neg:    #DC2626;
+
+  --accent:       #6366F1;
+  --accent-soft:  rgba(99,102,241,0.10);
+  --shadow-card:  0 2px 16px rgba(50,60,110,0.08), 0 1px 3px rgba(50,60,110,0.04);
 }
 
+[data-theme="dark"] {
+  --color-ink:    #E8E9EC;
+  --color-bg:     #141414;
+  --color-paper:  #1C1C1E;
+  --color-border: #2C2C2E;
+  --color-muted:  #8A8A8E;
+  --color-subtle: #232325;
+  --color-pos:    #34D058;
+  --color-neg:    #FF453A;
+
+  --accent:       #818CF8;
+  --accent-soft:  rgba(129,140,248,0.12);
+}
+
+/* ── Tailwind マッピング ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink:    var(--color-ink);
+  --color-bg:     var(--color-bg);
+  --color-paper:  var(--color-paper);
+  --color-border: var(--color-border);
+  --color-muted:  var(--color-muted);
+  --color-subtle: var(--color-subtle);
+  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, "SF Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
+body { margin: 0; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── スクロールバー ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+* { scrollbar-color: var(--color-border) transparent; }
+
+/* ── アニメーション ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+.fade-up { animation: fadeUp 0.16s ease-out; }
+
+@keyframes expandDown {
+  from { opacity: 0; max-height: 0; }
+  to   { opacity: 1; max-height: 300px; }
+}
+.expand-down { animation: expandDown 0.2s ease-out; overflow: hidden; }
+
+/* ── time input の時計アイコンを非表示 ── */
+input[type="time"].time-no-icon::-webkit-calendar-picker-indicator { display: none; }
+input[type="time"].time-no-icon::-webkit-inner-spin-button { display: none; }
